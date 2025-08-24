@@ -10,7 +10,9 @@
     <div class="gallery">
         <% @gallery.each do |photo| %>
             <div class="photo">
-                <img src="<%= photo.src["medium"] %>" alt="">
+                <%= link_to photo.url, target: :_blank do %>
+                    <img src="<%= photo.src["medium"] %>" alt="">
+                <% end %>
             </div>
         <% end %>
     </div>
