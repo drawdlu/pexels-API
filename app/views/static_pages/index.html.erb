@@ -2,7 +2,7 @@
 
 <%= form_with url: "/", method: :get do |form| %>
     <%= form.label :collection_id, "Collection ID:" %>
-    <%= form.search_field :collection_id %>
+    <%= form.search_field :collection_id, required: true %>
     <%= form.submit "Display Collection" %>
 <% end %>
 
