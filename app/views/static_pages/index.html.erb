@@ -1,1 +1,17 @@
 <h2>Pexels Gallery</h2>
+
+<%= form_with url: "/", method: :get do |form| %>
+    <%= form.label :collection_id, "Collection ID:" %>
+    <%= form.search_field :collection_id %>
+    <%= form.submit "Display Collection" %>
+<% end %>
+
+<% unless params["collection_id"].nil? %>
+    <div class="gallery">
+        <% @gallery.each do |photo| %>
+            <div class="photo">
+                <img src="<%= photo.src["medium"] %>" alt="">
+            </div>
+        <% end %>
+    </div>
+<% end %>
